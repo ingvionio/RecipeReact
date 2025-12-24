@@ -1,0 +1,9 @@
+body {font-family:sans-serif;}
+.wrapper {min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.root {width:360px;background:#fff;border-radius:12px;box-shadow:0 6px 32px #0001;overflow:hidden;}
+.root__content {padding:24px 20px 40px;}
+.todo-items {display:flex;flex-direction:column;gap:16px;}
+section {padding:8px 0;}
+h2 {font-size:18px;font-weight:bold;margin-bottom:5px;}
+button {padding:7px 16px;background:#3b82f6;color:#fff;border:none;border-radius:6px;cursor:pointer;transition:.2s;}
+button:hover {background:#2563eb;}
