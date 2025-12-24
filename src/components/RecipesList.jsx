@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { RecipesContext } from "../context/RecipesContext";
 
 export const RecipesList = () => {
-  const { recipes } = useContext(RecipesContext);
+  const { recipes, deleteRecipe } = useContext(RecipesContext);
 
   return (
     <section>
@@ -10,14 +10,19 @@ export const RecipesList = () => {
       {recipes.length === 0 ? (
         <p>Пока рецептов нет.</p>
       ) : (
-        <ul>
+        <div className="recipe-list">
           {recipes.map((r) => (
-            <li key={r.id}>
-              <b>{r.title}</b>
-              <div>{r.description}</div>
-            </li>
+            <div key={r.id} className="recipe-item">
+              <div className="recipe-item__content">
+                <div className="recipe-item__title">{r.title}</div>
+                <div className="recipe-item__description">{r.description}</div>
+              </div>
+              <button className="button-delete" onClick={() => deleteRecipe(r.id)}>
+                ×
+              </button>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </section>
   );

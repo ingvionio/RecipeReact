@@ -25,17 +25,41 @@ export const useRecipes = () => {
     setRecipes(newRecipes);
   };
 
+  const deleteRecipe = (idToDelete) => {
+    const newRecipes = recipes.filter(r => r.id !== idToDelete);
+    setRecipesToLocalStorage(newRecipes);
+    setRecipes(newRecipes);
+
+    if (todayRecipeId === idToDelete) {
+      setTodayRecipeIdState(null);
+      setTodayRecipeIdToLocalStorage(null);
+    }
+  };
+
   const pickTodayRecipeRandom = () => {
     if (recipes.length === 0) return;
-    const idx = Math.floor(Math.random() * recipes.length);
-    const id = recipes[idx].id;
-    setTodayRecipeIdToLocalStorage(id);
-    setTodayRecipeIdState(id);
+    
+    if (recipes.length === 1) {
+      const id = recipes[0].id;
+      setTodayRecipeIdToLocalStorage(id);
+      setTodayRecipeIdState(id);
+      return;
+    }
+
+    let newRecipe;
+    do {
+      const idx = Math.floor(Math.random() * recipes.length);
+      newRecipe = recipes[idx];
+    } while (newRecipe.id === todayRecipeId);
+
+    setTodayRecipeIdToLocalStorage(newRecipe.id);
+    setTodayRecipeIdState(newRecipe.id);
   };
 
   return {
     recipes,
     createRecipe,
+    deleteRecipe,
     todayRecipeId,
     pickTodayRecipeRandom,
   };

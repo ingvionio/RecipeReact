@@ -6,10 +6,10 @@ import { RecipesContext } from './context/RecipesContext.jsx';
 import { useRecipes } from './data/hooks/useRecipes.js';
 
 function App() {
-  const { recipes, createRecipe, todayRecipeId, pickTodayRecipeRandom } = useRecipes();
+  const { recipes, createRecipe, deleteRecipe, todayRecipeId, pickTodayRecipeRandom } = useRecipes();
 
   return (
-    <RecipesContext.Provider value={{ recipes, createRecipe, todayRecipeId, pickTodayRecipeRandom }}>
+    <RecipesContext.Provider value={{ recipes, createRecipe, deleteRecipe, todayRecipeId, pickTodayRecipeRandom }}>
       <div className="wrapper">
         <div className="root">
           <div className="root__content">

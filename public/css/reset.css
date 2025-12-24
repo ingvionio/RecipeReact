@@ -1,6 +1,26 @@
-* {margin:0;padding:0;box-sizing:border-box;}
-html,body {height:100%;}
-ul,ol {list-style:none;}
-img {max-width:100%;display:block;}
-button,input,textarea {font:inherit;}
-body {background:#f4f4f4;}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+body {
+  background: #f4f4f4;
+}

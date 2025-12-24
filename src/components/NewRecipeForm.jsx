@@ -17,18 +17,18 @@ export const NewRecipeForm = () => {
   return (
     <section>
       <h2>Добавить рецепт</h2>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="recipe-form">
         <input
+          className="recipe-form__input"
           value={title}
           onChange={e => setTitle(e.target.value)}
           placeholder="Название рецепта"
-          style={{width: "100%",marginBottom:8,padding:6}}
         />
         <textarea
+          className="recipe-form__textarea"
           value={description}
           onChange={e => setDescription(e.target.value)}
           placeholder="Ингредиенты / описание"
-          style={{width: "100%",marginBottom:8,padding:6,minHeight:42}}
         />
         <button type="submit">Добавить</button>
       </form>

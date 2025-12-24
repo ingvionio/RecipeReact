@@ -1,9 +1,130 @@
-body {font-family:sans-serif;}
-.wrapper {min-height:100vh;display:flex;align-items:center;justify-content:center;}
-.root {width:360px;background:#fff;border-radius:12px;box-shadow:0 6px 32px #0001;overflow:hidden;}
-.root__content {padding:24px 20px 40px;}
-.todo-items {display:flex;flex-direction:column;gap:16px;}
-section {padding:8px 0;}
-h2 {font-size:18px;font-weight:bold;margin-bottom:5px;}
-button {padding:7px 16px;background:#3b82f6;color:#fff;border:none;border-radius:6px;cursor:pointer;transition:.2s;}
-button:hover {background:#2563eb;}
+body {
+  background-color: #F2F2F2;
+  font-family: sans-serif;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.root {
+  max-height: 90%;
+  background-color: #F4F4F4;
+  width: 400px;
+  box-shadow: 16px 11px 53px 0px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+.root__content {
+  padding: 27px 32px 57px;
+}
+
+.todo-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+section {
+  padding: 4px 0;
+}
+
+section h2 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+section p {
+  font-size: 14px;
+  color: #666;
+}
+
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recipe-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 0;
+}
+
+.recipe-item__content {
+  flex: 1;
+}
+
+.recipe-item__title {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.recipe-item__description {
+  font-size: 13px;
+  color: #666;
+}
+
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recipe-form__input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.recipe-form__textarea {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  min-height: 60px;
+  resize: vertical;
+}
+
+button {
+  padding: 7px 16px;
+  background-color: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #2563eb;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.button-delete {
+  padding: 4px 8px;
+  font-size: 12px;
+  background-color: #dc2626;
+}
+
+.button-delete:hover {
+  background-color: #b91c1c;
+}
